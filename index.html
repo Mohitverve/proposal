@@ -18,9 +18,7 @@
       --dark: #1f1f1f;
     }
 
-    * {
-      scroll-behavior: smooth;
-    }
+    * { scroll-behavior: smooth; }
 
     body {
       font-family: 'Poppins', sans-serif;
@@ -39,13 +37,13 @@
       bottom: -20px;
       font-size: 20px;
       animation: float 10s linear infinite;
-      opacity: 0.4;
+      opacity: 0.35;
       z-index: 0;
     }
 
     @keyframes float {
       0% { transform: translateY(0); opacity: 0; }
-      20% { opacity: 0.5; }
+      20% { opacity: 0.4; }
       100% { transform: translateY(-120vh); opacity: 0; }
     }
 
@@ -81,7 +79,6 @@
       50% { transform: scale(1.15); }
     }
 
-    /* STORY SECTIONS */
     section {
       padding: 120px 15px;
       position: relative;
@@ -120,8 +117,26 @@
       transform: scale(1.08);
     }
 
-    #noBtn {
-      position: relative;
+    /* YES GLOW */
+    #yesBtn {
+      box-shadow: 0 0 0 rgba(255,255,255,0);
+    }
+
+    .glow {
+      box-shadow: 0 0 25px rgba(255,255,255,0.8);
+    }
+
+    /* NO WIGGLE */
+    @keyframes wiggle {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+      75% { transform: rotate(-2deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .wiggle {
+      animation: wiggle 0.4s;
     }
 
     footer {
@@ -149,11 +164,11 @@
     <div class="heart-main">❤️</div>
     <h1 class="mt-4">Hey You AngryBird</h1>
     <p>
-      You came into my life, turned things upside down<br>
-But it was all beautiful, chaotic, and worth it.
+      You came into my life, turned things upside down,<br>
+      but somehow made everything feel right.
     </p>
     <a href="#story" class="btn btn-dark btn-lg rounded-pill mt-4">
-     But You need to give an answer to my question !!!
+      But you need to answer one question 😌
     </a>
   </div>
 </section>
@@ -164,11 +179,11 @@ But it was all beautiful, chaotic, and worth it.
     <div class="col-lg-8 glass text-center">
       <h2>More Than Just Love</h2>
       <p class="mt-4">
-        So Somewhere between the laughs, the silence,
-        the late-night talks and the silly moments…+ anger and love, I found something deeper.
+        Somewhere between the laughs, the silence,
+        the chaos, the anger, and the love…
       </p>
       <p>
-        You became my safe place. My constant. My home. 
+        You became my safe place. My constant. My home.
       </p>
     </div>
   </div>
@@ -179,15 +194,13 @@ But it was all beautiful, chaotic, and worth it.
   <div class="container d-flex justify-content-center">
     <div class="col-lg-8 glass text-center">
       <h2>What I Want</h2>
-      <p class="mt-4">
-        Not just a relationship.
-      </p>
+      <p class="mt-4">Not just a relationship.</p>
       <p>
-        I want a partnership — in dreams, decisions,
+        I want a partnership — dreams, decisions,
         chaos, calm, growth, and forever.
       </p>
       <p>
-        I choose effort over perfection.<br>
+        I choose staying and fighting over taking the easy way out.<br>
         And you — every single day.
       </p>
     </div>
@@ -203,9 +216,11 @@ But it was all beautiful, chaotic, and worth it.
     </p>
 
     <div class="mt-5 d-flex justify-content-center gap-4 flex-wrap">
-      <button class="btn btn-light btn-love" onclick="yesClicked()">Yes 💍</button>
-      <button class="btn btn-outline-light btn-love" id="noBtn">No 🙈</button>
+      <button id="yesBtn" class="btn btn-light btn-love" onclick="yesClicked()">Yes 💍</button>
+      <button id="noBtn" class="btn btn-outline-light btn-love">No 🙈</button>
     </div>
+
+    <p class="mt-3 small">(You know which one you want 😏)</p>
 
     <h3 id="response" class="mt-5"></h3>
   </div>
@@ -218,16 +233,59 @@ But it was all beautiful, chaotic, and worth it.
 <!-- JS -->
 <script>
   const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const response = document.getElementById("response");
 
-  noBtn.addEventListener("mouseenter", () => {
-    const x = Math.random() * 200 - 100;
-    const y = Math.random() * 120 - 60;
-    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  let noClicks = 0;
+
+  noBtn.addEventListener("click", () => {
+    noClicks++;
+
+    noBtn.classList.add("wiggle");
+    setTimeout(() => noBtn.classList.remove("wiggle"), 400);
+
+    yesBtn.classList.add("glow");
+
+    setTimeout(() => yesBtn.classList.remove("glow"), 600);
+
+    switch (noClicks) {
+      case 1:
+        noBtn.innerText = "Are you sure? 👀";
+        break;
+      case 2:
+        noBtn.innerText = "Think again 😏";
+        break;
+      case 3:
+        noBtn.innerText = "Hmm… suspicious 🤔";
+        noBtn.style.transform = "scale(0.9)";
+        break;
+      case 4:
+        noBtn.innerText = "Okay this is funny now 😂";
+        break;
+      case 5:
+        noBtn.innerText = "Still no? Wow 🙈";
+        noBtn.style.opacity = "0.6";
+        break;
+      default:
+        noBtn.innerText = "Nope 😅";
+        noBtn.disabled = true;
+        noBtn.style.opacity = "0.4";
+        response.innerHTML = "This button has officially given up 🤭";
+    }
   });
 
   function yesClicked() {
-    document.getElementById("response").innerHTML =
-      "You just made my forever official 💖<br>I choose you. Always.";
+    document.querySelectorAll(".btn-love").forEach(btn => {
+      btn.style.display = "none";
+    });
+
+    response.innerHTML = `
+      💍💖<br><br>
+      I won’t disappoint you.<br>
+      I promise to love you, support you,
+      and grow with you every single day.<br><br>
+      <strong>I choose you — today and always.</strong>
+    `;
   }
 </script>
 
