@@ -5,160 +5,191 @@
   <title>For You ❤️</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- Bootstrap 5 -->
+  <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --pink: #fde2e4;
+      --rose: #f8cdda;
+      --dark: #1f1f1f;
+    }
+
+    * {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #fff0f5, #fde2e4);
-      color: #333;
+      background: linear-gradient(135deg, var(--pink), var(--rose));
+      color: var(--dark);
       overflow-x: hidden;
     }
 
-    h1, h2, h3 {
+    h1, h2 {
       font-family: 'Playfair Display', serif;
+    }
+
+    /* FLOATING HEARTS */
+    .hearts span {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: float 10s linear infinite;
+      opacity: 0.4;
+      z-index: 0;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 0; }
+      20% { opacity: 0.5; }
+      100% { transform: translateY(-120vh); opacity: 0; }
     }
 
     /* HERO */
     .hero {
       min-height: 100vh;
       display: flex;
+      justify-content: center;
       align-items: center;
       text-align: center;
+      position: relative;
+      z-index: 1;
     }
 
     .hero h1 {
-      font-size: 3rem;
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
       font-weight: 700;
     }
 
     .hero p {
-      font-size: 1.2rem;
-      margin-top: 1rem;
+      font-size: 1.15rem;
+      max-width: 600px;
+      margin: 20px auto;
     }
 
-    .heart {
-      font-size: 3rem;
-      color: crimson;
+    .heart-main {
+      font-size: 3.5rem;
       animation: pulse 1.5s infinite;
     }
 
     @keyframes pulse {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.2); }
-      100% { transform: scale(1); }
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
     }
 
-    /* SECTIONS */
+    /* STORY SECTIONS */
     section {
-      padding: 100px 0;
+      padding: 120px 15px;
+      position: relative;
+      z-index: 1;
     }
 
-    .story-box {
-      background: #fff;
-      border-radius: 20px;
-      padding: 40px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    .glass {
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 50px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+      animation: fadeUp 1s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* PROPOSAL */
     .proposal {
-      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      background: linear-gradient(135deg, #ee9ca7, #ffdde1);
       color: #fff;
       text-align: center;
     }
 
-    .proposal h2 {
-      font-size: 2.5rem;
+    .btn-love {
+      padding: 14px 38px;
+      border-radius: 50px;
+      font-size: 1.15rem;
+      transition: all 0.3s ease;
     }
 
-    .btn-love {
-      padding: 15px 40px;
-      font-size: 1.2rem;
-      border-radius: 50px;
-      transition: all 0.3s ease;
+    .btn-love:hover {
+      transform: scale(1.08);
     }
 
     #noBtn {
       position: relative;
     }
 
-    /* FOOTER */
     footer {
       background: #111;
       color: #aaa;
-      padding: 30px 0;
       text-align: center;
+      padding: 25px 0;
     }
   </style>
 </head>
 <body>
 
+<!-- FLOATING HEARTS -->
+<div class="hearts">
+  <span style="left:10%;animation-duration:9s">❤️</span>
+  <span style="left:25%;animation-duration:12s">💖</span>
+  <span style="left:45%;animation-duration:10s">💕</span>
+  <span style="left:65%;animation-duration:14s">❤️</span>
+  <span style="left:80%;animation-duration:11s">💘</span>
+</div>
+
 <!-- HERO -->
-<section class="hero container">
-  <div class="row justify-content-center">
-    <div class="col-lg-8">
-      <div class="heart">❤️</div>
-      <h1 class="mt-4">Hey You</h1>
-      <p>
-        Today isn’t just another day.<br>
-        It’s the day I want to tell you something that comes straight from my heart.
-      </p>
-      <a href="#story" class="btn btn-dark btn-lg mt-4 rounded-pill">Start Reading</a>
-    </div>
+<section class="hero">
+  <div class="container">
+    <div class="heart-main">❤️</div>
+    <h1 class="mt-4">Hey You AngryBird</h1>
+    <p>
+      You came into my life, turned things upside down<br>
+But it was all beautiful, chaotic, and worth it.
+    </p>
+    <a href="#story" class="btn btn-dark btn-lg rounded-pill mt-4">
+     But You need to give an answer to my question !!!
+    </a>
   </div>
 </section>
 
 <!-- STORY -->
 <section id="story">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-8">
-        <div class="story-box text-center">
-          <h2>More Than Just Love</h2>
-          <p class="mt-4">
-            Somewhere between all the laughs, the fights, the late-night talks,
-            and the silent understandings… you became my home.
-          </p>
-          <p>
-            Not just my girlfriend.<br>
-            But my comfort, my strength, my calm, and my chaos.
-          </p>
-          <p>
-            I don’t want a title that limits what we are.
-            I want something bigger. Something permanent.
-          </p>
-        </div>
-      </div>
+  <div class="container d-flex justify-content-center">
+    <div class="col-lg-8 glass text-center">
+      <h2>More Than Just Love</h2>
+      <p class="mt-4">
+        So Somewhere between the laughs, the silence,
+        the late-night talks and the silly moments…+ anger and love, I found something deeper.
+      </p>
+      <p>
+        You became my safe place. My constant. My home. 
+      </p>
     </div>
   </div>
 </section>
 
-<!-- PARTNER -->
+<!-- PROMISE -->
 <section>
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-8">
-        <div class="story-box text-center">
-          <h2>My Promise</h2>
-          <p class="mt-4">
-            I want to be your partner in everything.
-          </p>
-          <p>
-            In your wins and your worries.<br>
-            In your dreams and your doubts.<br>
-            In the calm days and the messy ones.
-          </p>
-          <p>
-            I don’t promise perfection.<br>
-            I promise effort, honesty, loyalty, and love.
-          </p>
-        </div>
-      </div>
+  <div class="container d-flex justify-content-center">
+    <div class="col-lg-8 glass text-center">
+      <h2>What I Want</h2>
+      <p class="mt-4">
+        Not just a relationship.
+      </p>
+      <p>
+        I want a partnership — in dreams, decisions,
+        chaos, calm, growth, and forever.
+      </p>
+      <p>
+        I choose effort over perfection.<br>
+        And you — every single day.
+      </p>
     </div>
   </div>
 </section>
@@ -167,12 +198,12 @@
 <section class="proposal">
   <div class="container">
     <h2>So here’s my question…</h2>
-    <p class="mt-3 fs-5">
-      Will you be my partner — not just today, but in every chapter of my life?
+    <p class="fs-5 mt-3">
+      Will you be my partner — in everything, for always?
     </p>
 
     <div class="mt-5 d-flex justify-content-center gap-4 flex-wrap">
-      <button class="btn btn-light btn-love" onclick="yesClicked()">Yes 💖</button>
+      <button class="btn btn-light btn-love" onclick="yesClicked()">Yes 💍</button>
       <button class="btn btn-outline-light btn-love" id="noBtn">No 🙈</button>
     </div>
 
@@ -180,26 +211,23 @@
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <p>Made with ❤️ just for you</p>
+  <p>Made with ❤️ — only for you</p>
 </footer>
 
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
+<!-- JS -->
 <script>
-  const noBtn = document.getElementById('noBtn');
+  const noBtn = document.getElementById("noBtn");
 
-  noBtn.addEventListener('mouseover', () => {
-    const x = Math.random() * 300 - 150;
-    const y = Math.random() * 150 - 75;
+  noBtn.addEventListener("mouseenter", () => {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 120 - 60;
     noBtn.style.transform = `translate(${x}px, ${y}px)`;
   });
 
   function yesClicked() {
-    document.getElementById('response').innerHTML =
-      "You just made me the happiest person alive 💍❤️<br>I choose you. Always.";
+    document.getElementById("response").innerHTML =
+      "You just made my forever official 💖<br>I choose you. Always.";
   }
 </script>
 
